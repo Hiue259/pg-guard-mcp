@@ -1,6 +1,6 @@
 {
   "name": "@rpchost/pg-guard-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A security-first MCP server for PostgreSQL: read-only validated queries, column masking, resource limits and a tamper-evident audit log.",
   "license": "Apache-2.0",
   "type": "module",

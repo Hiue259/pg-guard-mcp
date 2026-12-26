@@ -14,7 +14,7 @@ audit log.
 
 <!-- demo GIF: record `pnpm demo` (10-15 s) and place it here. Not recorded yet. -->
 
-Version 0.1.0 is a local **stdio** server for PostgreSQL 16, 17 and 18. It is read-only by design:
+Version 0.1.1 is a local **stdio** server for PostgreSQL 16, 17 and 18. It is read-only by design:
 there is no write path, not even behind a flag.
 
 ## Quick start (about 5 minutes)
