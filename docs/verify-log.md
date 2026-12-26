@@ -1551,11 +1551,11 @@ Host: Windows, Node v26.13.0, pnpm 12.30.1, Git Bash, Docker (demo PostgreSQL 18
 - `pnpm check`: pass (lint, typecheck, 525 passed and 3 skipped tests, boundaries, build,
   `docs:check`).
 
-### Not done yet (maintainer)
+### Result (maintainer steps)
 
-- Pause the `protect-tags` ruleset, delete the old `v0.1.0` GitHub release and tag (they point to
-  the old package name), commit and push the rename, then create the signed `v0.1.0` tag and
-  GitHub release again.
+- Done on 2026-12-26: `protect-tags` was paused, the old `v0.1.0` release and tag were deleted,
+  the rename reached `main` through PR #4 (`f8dddfe`), and a new signed `v0.1.0` tag and GitHub
+  release were made. See the next entry.
 
 ## 2026-12-26 - first npm publish, trusted publishing, version 0.1.1
 
@@ -1591,15 +1591,23 @@ Host: Windows, Node v26.13.0, pnpm 12.30.1, Git Bash, Docker (demo PostgreSQL 18
 - `PLAN.md`: header status, section 7 M8 row, section 9 note, section 13 item 11 note and new
   item 27.
 
+### Result
+
+- The maintainer merged PR #5 (`main` at `029f8a7`), created the signed `v0.1.1` tag and published
+  the GitHub release. Release run 51994387801 passed in 52 s; all steps, including "Publish with
+  provenance", succeeded with no npm token.
+- npm shows `@rpchost/pg-guard-mcp@0.1.1` as `latest`, with a SLSA v1 provenance attestation
+  (`npm view` and the registry attestation endpoint). npm held the version about 3 minutes for its
+  malware scan after the job ended; a first registry read showed only 0.1.0.
+- The trusted publisher shows Validated on npmjs.com. The maintainer deleted the `NPM_TOKEN`
+  repository secret, revoked the npm token, and set the package Publishing access to "Require
+  two-factor authentication and disallow tokens".
+- The package also lists `0.0.0-stage`: npm's placeholder stub from staged publishing. It contains
+  no code.
+
 ### Checks run
 
 - `pnpm format:check` and `pnpm check` (lint, typecheck, unit tests, boundaries, build,
   `docs:check`): pass.
-
-### Not done yet (maintainer)
-
-- Commit and push through a pull request, then create the signed `v0.1.1` tag and GitHub release.
-  Watch the Release workflow: it must publish `@rpchost/pg-guard-mcp@0.1.1` with no npm token.
-- After the publish validates the trusted publisher: delete the `NPM_TOKEN` repository secret,
-  revoke the npm token, and set the package Publishing access to "Require two-factor
-  authentication and disallow tokens". Optional: limit the trusted publisher to `npm publish`.
+- Release run 51994387801: tag/package match, tag on `main`, `pnpm check`, `pnpm format:check`,
+  audit, licenses and publish: pass.
