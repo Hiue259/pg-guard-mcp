@@ -21,8 +21,9 @@ reviewed for what they could weaken, not only for what they add.
   `pnpm docs:generate`; CI runs `pnpm docs:check`.
 - **Keep dependencies small.** Ask before adding a runtime dependency. Security-relevant packages
   (`pg`, `libpg-query`, the MCP SDK) are pinned to exact versions.
-- **No new scope.** v0.1.0 is a local stdio server. HTTP transport, write access, `SELECT *`,
-  recursive CTEs and cost guards are out of scope until v0.2. See `PLAN.md` section 12.
+- **No new scope.** The v0.1.x line is a local stdio server. HTTP transport, write access,
+  `SELECT *`, recursive CTEs and cost guards are out of scope until v0.2. See `PLAN.md`
+  section 12.
 
 ## Development setup
 
