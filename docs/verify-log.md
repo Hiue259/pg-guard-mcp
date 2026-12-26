@@ -1462,3 +1462,60 @@ All 6 checks report success:
 - `PLAN.md`: header status, section 9 gate note, section 13 items 21 and 22 and the new item 24.
 - `docs/verify-log.md`: this entry.
 - Checks run: `pnpm format:check`, `pnpm docs:check`.
+
+## 2026-12-26 - Manual MCP client test with MCP Inspector
+
+Host: Windows, Node v26.13.0, pnpm 12.30.1, Git Bash, Docker (demo PostgreSQL 18 container).
+
+### Setup
+
+- Demo database: `docker compose -f demo/compose.yaml up -d --wait` (PostgreSQL 18 container
+  `demo-db-1` on `127.0.0.1:55432`, database `shop`). Grants from `generate-grants` were applied and
+  the `mcp_reader` password was set.
+- Config: a temporary copy of the demo policy in
+  `C:\Users\User\AppData\Local\Temp\pg-guard-manual-test\config.yaml`, with the audit file in
+  the same folder. `node dist/index.js config check <path>` printed `Config OK` and the
+  `ssl: insecure` warning.
+- Client: MCP Inspector v2.21.0 (`npx -y @modelcontextprotocol/inspector --web`), the official web
+  client. It needs no account. Claude Desktop is not installed on this PC and cannot be installed.
+  Inspector started the server with `node C:/rpchost/pg-guard-mcp/dist/index.js start <config.yaml>`
+  and `PG_GUARD_PASSWORD` and `PG_GUARD_AUDIT_KEY` in the server environment. The default protocol
+  era (legacy) worked without extra flags.
+- The Tools tab showed all three tools (`list_tables`, `describe_table`, `query`) with the
+  read-only and idempotent hints. The server console showed that the startup self-checks passed
+  (with the expected TLS-disabled warning).
+
+### Calls made in the Inspector UI
+
+| Tool input | What we saw |
+| --- | --- |
+| `list_tables` `{}` | 6 tables in schema `public`: `customers`, `line_items`, `orders`, `products`, `regions`, `sales`, with the configured descriptions |
+| `describe_table` `{"schema":"public","table":"customers"}` | `country` (text, allowed), `created_at` (timestamp with time zone, allowed), `email` (text, masked), `id` (integer, not nullable, allowed), `meta` (jsonb, allowed). `ssn` was not listed |
+| `query` `{"sql":"SELECT id, country, email FROM customers ORDER BY id LIMIT 3"}` | 3 rows. `email` was masked as `***@example.com`. `rowCount` 3, `truncated` false, `durationMs` 45 |
+| `query` `{"sql":"SELECT ssn FROM customers LIMIT 1"}` | `{"error":{"code":"COLUMN_DENIED","message":"column is not allowed"}}` |
+
+### Audit log of the same session
+
+- `audit.jsonl` in the temporary folder has 7 records: `list_tables` started and completed,
+  `describe_table` started and completed, `query` started and completed (3 rows), and one `rejected`
+  record for the `ssn` query with reason code `COLUMN_DENIED`. The `query` records contain the SQL
+  text (default `sqlText: full`).
+- `PG_GUARD_AUDIT_KEY=... node dist/index.js audit verify <file>` printed
+  `Audit OK: 7 records, chain intact (keyed)`, exit 0.
+- `... audit summary <file>` printed `Records: 7`, `started=3 completed=3 error=0 rejected=1
+  checkpoint=0` and `COLUMN_DENIED: 1`, exit 0.
+- Note: `audit verify --help` is not a command. The CLI tried to read a file named `--help` and
+  refused it with `cannot read the audit log file`.
+- This was a manual UI test, not an automated check: the user clicked the Inspector buttons and the
+  agent read the screenshots and the audit file.
+
+### Cleanup
+
+- Inspector process stopped. Demo container removed with `docker compose -f demo/compose.yaml down`.
+  Temporary config, audit file and folder removed.
+
+### Files changed in this step
+
+- `PLAN.md`: header status, section 7 M6 and M8 status, section 13 items 8, 11, 22, 24 and new item 25.
+- `docs/verify-log.md`: this entry.
+- Checks run: `pnpm format:check`, `pnpm docs:check`.
