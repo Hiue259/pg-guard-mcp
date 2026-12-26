@@ -1,0 +1,10 @@
+# Check out text files with LF on every platform. Windows checkouts then match Linux CI,
+# so Prettier, ESLint and `docs:check` see the same line endings.
+* text=auto eol=lf
+
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
