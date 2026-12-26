@@ -1,6 +1,6 @@
 # Security Design
 
-Status: v0.1.0. This document explains each layer, its assurance level and its limits.
+Status: v0.1.x. This document explains each layer, its assurance level and its limits.
 The threats are listed in [threat-model.md](threat-model.md); this file says how each one is
 handled and what was verified.
 
@@ -288,7 +288,7 @@ See [threat-model.md](threat-model.md) for the full table. In short:
 | Tool schemas, order, `server/discover`, stdio end to end | `tests/mcp/server.test.ts`, `tests/integration/stdio.test.ts` |
 | The demo replays every case against the real database | `pnpm demo` (manual and documented in `docs/verify-log.md`) |
 
-## 7. Limits that remain (v0.1.0)
+## 7. Limits that remain (v0.1.x)
 
 - The demo and `describe_table` use the policy and metadata snapshot from startup; schema changes
   need a restart.

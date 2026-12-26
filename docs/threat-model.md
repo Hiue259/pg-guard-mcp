@@ -1,6 +1,6 @@
 # Threat Model - pg-guard-mcp
 
-Status: v0.1.0 (first version in M0, updated for M8). This expands section 2 of
+Status: v0.1.x (first version in M0, updated for M8). This expands section 2 of
 [source-plan.md](source-plan.md). The controls are described in
 [security-design.md](security-design.md).
 
@@ -8,8 +8,8 @@ Status: v0.1.0 (first version in M0, updated for M8). This expands section 2 of
 
 This document lists the assets, the actors, the threats and the layer that must stop each threat.
 
-Scope of v0.1.0: one local process that speaks MCP over stdio and connects to one PostgreSQL
-database. HTTP transport, OAuth and network attackers are out of scope for v0.1.0 (v0.2 plan).
+Scope of v0.1.x: one local process that speaks MCP over stdio and connects to one PostgreSQL
+database. HTTP transport, OAuth and network attackers are out of scope for v0.1.x (v0.2 plan).
 
 ## 2. Assets
 
@@ -30,7 +30,7 @@ database. HTTP transport, OAuth and network attackers are out of scope for v0.1.
 | Malicious end user | Talks to the LLM and tries to make it issue harmful queries. |
 | Curious insider | Has limited legitimate access and tries to see more (masked data, other tables). |
 | Local attacker with file access | Can read or modify the audit file or config on the host (tamper evidence scope). |
-| Network attacker | Out of scope in v0.1.0 (stdio only). Becomes relevant with the HTTP transport in v0.2. |
+| Network attacker | Out of scope in v0.1.x (stdio only). Becomes relevant with the HTTP transport in v0.2. |
 
 ## 4. Data flow and trust boundaries
 
@@ -113,5 +113,5 @@ These limits must appear in the README:
 - The operator reviews and runs the generated grants script.
 - The database server version is in the supported range (16 to 18 by default) and is not newer than
   the SQL parser major version.
-- State in memory (concurrency queue, audit chain) is per process. Horizontal scaling is not a v0.1.0
+- State in memory (concurrency queue, audit chain) is per process. Horizontal scaling is not a v0.1.x
   goal.

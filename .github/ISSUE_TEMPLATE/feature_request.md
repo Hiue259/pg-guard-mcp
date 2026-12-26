@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest a change that fits the v0.1.0 scope
+about: Suggest a change that fits the v0.1.x scope
 labels: enhancement
 ---
 
@@ -14,6 +14,6 @@ Does this widen what the model can read or do? Which layer would enforce it (L0 
 
 ## Scope check
 
-v0.1.0 is a local stdio server with no write access, no `SELECT *`, no recursive CTEs, no cost
+v0.1.x is a local stdio server with no write access, no `SELECT *`, no recursive CTEs, no cost
 guard and no HTTP transport. Is your request inside that scope, or a v0.2 idea? See `PLAN.md`
 section 12.

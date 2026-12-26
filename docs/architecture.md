@@ -1,6 +1,6 @@
 # Architecture
 
-Status: v0.1.0. One local process, stdio transport, one PostgreSQL database.
+Status: v0.1.x. One local process, stdio transport, one PostgreSQL database.
 
 ## 1. Overview
 
@@ -182,7 +182,7 @@ a restart.
   `ttlMs: 60000`, `cacheScope: "private"`.
 - In-memory state is per process: concurrency semaphore, audit chain position, open traces. One
   MCP client spawns one server process; there is one audit chain per process. Horizontal scaling is
-  out of scope for v0.1.0.
+  out of scope for v0.1.x.
 
 ## 8. Repository layout
 
