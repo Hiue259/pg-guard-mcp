@@ -4,6 +4,15 @@ All notable changes to this project are recorded in this file. The format follow
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-26
+
+### Changed
+
+- npm publishing now uses trusted publishing (OIDC). The `Release` workflow authenticates with the
+  short-lived GitHub OIDC token, and the `NPM_TOKEN` secret is no longer used.
+- The package version in `package.json` and `SERVER_INFO` is `0.1.1`. No runtime behavior changed
+  since `0.1.0`.
+
 ## [0.1.0] - 2026-12-25
 
 First release. A local stdio MCP server for PostgreSQL 16, 17 and 18.

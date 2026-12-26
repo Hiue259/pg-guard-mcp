@@ -1556,3 +1556,50 @@ Host: Windows, Node v26.13.0, pnpm 12.30.1, Git Bash, Docker (demo PostgreSQL 18
 - Pause the `protect-tags` ruleset, delete the old `v0.1.0` GitHub release and tag (they point to
   the old package name), commit and push the rename, then create the signed `v0.1.0` tag and
   GitHub release again.
+
+## 2026-12-26 - first npm publish, trusted publishing, version 0.1.1
+
+### What happened
+
+- The maintainer merged the rename (PR #4, `main` at `f8dddfe`), paused `protect-tags`, deleted the
+  old `v0.1.0` GitHub release and tag (they pointed to `7483e62`, the old package name). The agent
+  deleted the old tag, created the signed `v0.1.0` tag on `f8dddfe` and pushed it.
+- The maintainer published the `v0.1.0` GitHub release again. The Release workflow passed
+  (`conclusion: success`) and published `@rpchost/pg-guard-mcp@0.1.0` to npm at 2026-12-26
+  18:45 UTC with the `NPM_TOKEN` secret. Checked with `npm view` (version 0.1.0, `latest`) and the
+  registry document (`dist.attestations` present, repository
+  `git+https://github.com/rpchost/pg-guard-mcp.git`).
+- `protect-main` and `protect-tags` are both active again (checked with the GitHub API).
+- The maintainer added the npm trusted publisher: GitHub repository `rpchost/pg-guard-mcp`,
+  workflow `release.yml`, permissions `npm publish` and `npm stage publish`. npm shows status
+  "Pending validation": the trust must be used by one successful publish before 2026-12-28
+  18:52 UTC.
+- Decision: validate now with a patch release 0.1.1 that changes only the publish path.
+
+### Changes
+
+- `.github/workflows/release.yml`: removed `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` from the
+  publish step and the comment about the first publish. Removed `registry-url` from
+  `actions/setup-node`: it writes `//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}` into
+  `.npmrc`, and npm then treats auth as configured and does not use OIDC
+  (`actions/setup-node#1551`, `npm/documentation#1960`). npm uses the default registry.
+- `package.json`, `src/mcp/server.ts` (`SERVER_INFO`): version `0.1.1`.
+- `CHANGELOG.md`: new `## [0.1.1] - 2026-12-26` section.
+- `README.md`: "Version 0.1.1".
+- `CONTRIBUTING.md`: release steps describe trusted publishing and the trusted publisher fields.
+- `docs/security-review-checklist.md`: release open items updated.
+- `PLAN.md`: header status, section 7 M8 row, section 9 note, section 13 item 11 note and new
+  item 27.
+
+### Checks run
+
+- `pnpm format:check` and `pnpm check` (lint, typecheck, unit tests, boundaries, build,
+  `docs:check`): pass.
+
+### Not done yet (maintainer)
+
+- Commit and push through a pull request, then create the signed `v0.1.1` tag and GitHub release.
+  Watch the Release workflow: it must publish `@rpchost/pg-guard-mcp@0.1.1` with no npm token.
+- After the publish validates the trusted publisher: delete the `NPM_TOKEN` repository secret,
+  revoke the npm token, and set the package Publishing access to "Require two-factor
+  authentication and disallow tokens". Optional: limit the trusted publisher to `npm publish`.
