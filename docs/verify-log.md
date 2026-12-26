@@ -1519,3 +1519,40 @@ Host: Windows, Node v26.13.0, pnpm 12.30.1, Git Bash, Docker (demo PostgreSQL 18
 - `PLAN.md`: header status, section 7 M6 and M8 status, section 13 items 8, 11, 22, 24 and new item 25.
 - `docs/verify-log.md`: this entry.
 - Checks run: `pnpm format:check`, `pnpm docs:check`.
+
+## 2026-12-26 - npm package renamed to @rpchost/pg-guard-mcp
+
+### What happened
+
+- The maintainer created the signed `v0.1.0` tag and published the GitHub release on 2026-12-26
+  with the `NPM_TOKEN` secret in place. The Release workflow passed all checks and failed at
+  `npm publish --provenance --access public` with `E403`: `pg-guard-mcp` is too similar to the
+  existing npm package `pgguard-mcp`; npm suggested the scoped name `@rpchost/pg-guard-mcp`.
+- The tarball (182 files, 117.1 kB) and the provenance statement were created before the error.
+  Nothing was published, so the npm name is still free.
+- `npm view pgguard-mcp`: version 0.1.0, repository `Azzaraell/pgguard-mcp`, created 2026-07-29.
+  `npm view @rpchost/pg-guard-mcp` returns 404, so the scoped name is free.
+- The maintainer chose the scoped name `@rpchost/pg-guard-mcp`.
+
+### Changes
+
+- `package.json`: `name` is `@rpchost/pg-guard-mcp`; `publishConfig` has `access: public`. The
+  `bin` name stays `pg-guard-mcp`, so every CLI command is unchanged.
+- `README.md`: npm and node badges point to the scoped package; install command is
+  `npm install -g @rpchost/pg-guard-mcp`.
+- `tests/mcp/server.test.ts`: the identity test checks `pkg.name` is `@rpchost/pg-guard-mcp`,
+  `SERVER_INFO.name` is `pg-guard-mcp` and the version matches `package.json`.
+- `PLAN.md`: header status, section 7 M8 status, section 10 Q2 note, section 13 item 26.
+
+### Checks run
+
+- `pnpm exec prettier --write package.json README.md PLAN.md tests/mcp/server.test.ts` and
+  `pnpm format:check`: pass.
+- `pnpm check`: pass (lint, typecheck, 525 passed and 3 skipped tests, boundaries, build,
+  `docs:check`).
+
+### Not done yet (maintainer)
+
+- Pause the `protect-tags` ruleset, delete the old `v0.1.0` GitHub release and tag (they point to
+  the old package name), commit and push the rename, then create the signed `v0.1.0` tag and
+  GitHub release again.

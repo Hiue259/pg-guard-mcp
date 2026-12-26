@@ -67,7 +67,9 @@ describe("MCP server (in-process client)", () => {
   it("has a static server identity that matches package.json", async () => {
     const text = await readFile(new URL("../../package.json", import.meta.url), "utf8");
     const pkg = JSON.parse(text) as { name: string; version: string };
-    expect(SERVER_INFO.name).toBe(pkg.name);
+    // The npm package is scoped; the MCP server name and the command stay unscoped.
+    expect(pkg.name).toBe("@rpchost/pg-guard-mcp");
+    expect(SERVER_INFO.name).toBe("pg-guard-mcp");
     expect(SERVER_INFO.version).toBe(pkg.version);
   });
 

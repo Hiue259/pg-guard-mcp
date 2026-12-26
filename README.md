@@ -8,8 +8,8 @@ tables, columns and functions, masked sensitive columns, hard resource limits an
 audit log.
 
 [![CI](https://github.com/rpchost/pg-guard-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/rpchost/pg-guard-mcp/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/pg-guard-mcp.svg)](https://www.npmjs.com/package/pg-guard-mcp)
-[![node](https://img.shields.io/node/v/pg-guard-mcp.svg)](https://nodejs.org/en/about/releases/)
+[![npm](https://img.shields.io/npm/v/@rpchost/pg-guard-mcp.svg)](https://www.npmjs.com/package/@rpchost/pg-guard-mcp)
+[![node](https://img.shields.io/node/v/@rpchost/pg-guard-mcp.svg)](https://nodejs.org/en/about/releases/)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 <!-- demo GIF: record `pnpm demo` (10-15 s) and place it here. Not recorded yet. -->
@@ -25,7 +25,7 @@ and grant column privileges.
 1. Install the package:
 
    ```sh
-   npm install -g pg-guard-mcp
+   npm install -g @rpchost/pg-guard-mcp
    ```
 
 2. Create `pg-guard.config.yaml` and list only what the model may read. Columns not listed are
