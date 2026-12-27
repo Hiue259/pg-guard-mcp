@@ -1647,6 +1647,26 @@ Host: Windows, Node v26.13.0, pnpm 12.30.1, Docker Desktop (PostgreSQL 18), Git 
 
 ### Not done
 
-- Directory submissions: maintainer step (accounts).
+- Directory submissions: maintainer step (accounts); sent on 2026-12-27, see the next section.
 - `mcpName` in `package.json`, `server.json` and the registry publish: not added (needs a new npm
   version).
+
+## 2026-12-27 - Directory submissions
+
+Host: Windows, Git Bash. The maintainer sent the forms from the browser.
+
+### Result
+
+- Sent on 2026-12-27, free routes only (8 of 10): Glama, mcpservers.org, mcp.so, mcp.directory,
+  Stormproof, Developers Digest, MCP Server Hub and MCP Server Spot.
+- Glama listing page checked on 2026-12-27: https://glama.ai/mcp/servers/rpchost/pg-guard-mcp
+  returns HTTP 200 with the title "pg-guard-mcp by rpchost | Glama".
+- Not sent: the Official MCP Registry (needs `mcpName` in `package.json` and a new npm version) and
+  Awesome MCP Servers (pull request; the list asks for a Glama link in the README).
+- Acceptance by the directories is not confirmed yet. The table in `docs/directory-submissions.md`
+  says "submitted", not "listed".
+
+### Checks run
+
+- `pnpm format:check` and `pnpm docs:check`: pass.
+- No code changed, so unit and integration tests were not run again.
