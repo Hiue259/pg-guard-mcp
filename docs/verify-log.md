@@ -1611,3 +1611,42 @@ Host: Windows, Node v26.13.0, pnpm 12.30.1, Git Bash, Docker (demo PostgreSQL 18
   `docs:check`): pass.
 - Release run 51994387801: tag/package match, tag on `main`, `pnpm check`, `pnpm format:check`,
   audit, licenses and publish: pass.
+
+## 2026-12-27 - M8 launch assets
+
+Host: Windows, Node v26.13.0, pnpm 12.30.1, Docker Desktop (PostgreSQL 18), Git Bash.
+
+### Demo GIF
+
+- Command: `pnpm demo` (pass, exit 0; 200 cases, 153 rejected, 47 allowed, 17 of 17 L0-provable
+  stopped with the validator bypassed, 1 data error, audit 96 records chain intact).
+- `docs/demo.gif` is a 15 s recording built from selected lines of that real output: startup
+  self-checks, attack table rows, catalogue summary, masked sample rows, audit result and
+  `Demo result: PASS`. Size 558 KB, 32 frames, 1060 x 520.
+- Rendered on 2026-12-27 with Python (Pillow) and the system Consolas font; the renderer is a
+  temporary script and is not in the repository.
+- README now shows the GIF and links the launch article.
+
+### Launch article and directory kit
+
+- `docs/launch-article.md`: plain-language article with the layer table, demo results, test facts
+  and the v0.1.x limits. All numbers come from the README, `PLAN.md` and this log.
+- `docs/directory-submissions.md`: listing text and 10 directories with links and methods, checked
+  in December 2026 from third-party surveys. Submissions were not sent (they need the maintainer's
+  accounts). The Official MCP Registry steps note that it needs `mcpName` in `package.json` and a
+  new npm version.
+- Same commit, consistency fixes: `PLAN.md` status header now names `main` `a46d88e`, PRs #4 to
+  #8, the deleted branches and the open items; `docs/security-review-checklist.md` open items
+  now say the launch assets are done and only sending the submissions is open.
+
+### Checks run
+
+- `pnpm format:check` and `pnpm docs:check`: pass.
+- `pnpm demo`: pass (exit 0).
+- No code changed, so unit and integration tests were not run again.
+
+### Not done
+
+- Directory submissions: maintainer step (accounts).
+- `mcpName` in `package.json`, `server.json` and the registry publish: not added (needs a new npm
+  version).
