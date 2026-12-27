@@ -12,7 +12,10 @@ audit log.
 [![node](https://img.shields.io/node/v/@rpchost/pg-guard-mcp.svg)](https://nodejs.org/en/about/releases/)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-<!-- demo GIF: record `pnpm demo` (10-15 s) and place it here. Not recorded yet. -->
+![pg-guard-mcp demo: attack cases are rejected by layer and with a reason code, allowed rows come back masked, and the audit chain verifies](docs/demo.gif)
+
+A 15-second cut of `pnpm demo` (selected lines from a real run): startup self-checks pass, attack
+cases are rejected, allowed rows come back masked, and the audit chain verifies.
 
 Version 0.1.1 is a local **stdio** server for PostgreSQL 16, 17 and 18. It is read-only by design:
 there is no write path, not even behind a flag.
@@ -264,6 +267,7 @@ or audit log.
 
 | Document                                                               | Content                                                                  |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [docs/launch-article.md](docs/launch-article.md)                       | Launch article about the project and its design                          |
 | [docs/policy-reference.md](docs/policy-reference.md)                   | Every config field, mask rule, reason code, error code and CLI command   |
 | [docs/attack-catalogue.md](docs/attack-catalogue.md)                   | Generated list of every attack case with its expected decision and layer |
 | [docs/function-allowlist.md](docs/function-allowlist.md)               | Generated list of allowed functions and the exclusion rules              |
