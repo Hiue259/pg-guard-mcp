@@ -3,8 +3,8 @@
 Ready-to-use text and steps for listing `pg-guard-mcp` in MCP server directories. The list was
 checked in December 2026. Rules and prices change: read each page before you submit.
 
-Sending a submission needs your account (GitHub login, email, or a form). The status column starts
-as "not submitted". Change it as you go.
+Sending a submission needs your account (GitHub login, email, or a form). The status column shows
+what was sent. "Submitted" means the form was sent, not that the listing is live.
 
 ## Listing text (copy and paste)
 
@@ -41,15 +41,15 @@ as "not submitted". Change it as you go.
 | #   | Directory             | Where to submit                                                | How                                                                  | Cost                      | Status        |
 | --- | --------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------- | ------------- |
 | 1   | Official MCP Registry | https://modelcontextprotocol.io/registry/quickstart           | `mcp-publisher` CLI with GitHub login (see step 1 below)             | Free                      | not submitted |
-| 2   | Glama                 | https://glama.ai/mcp/servers                                  | "Add MCP Server" with the GitHub repository URL                      | Free (paid boost exists)  | not submitted |
-| 3   | mcpservers.org        | https://mcpservers.org/submit                                 | Web form: name, category, description, link, email                   | Free review (up to 2 wk)  | not submitted |
-| 4   | mcp.so                | https://mcp.so/submit                                         | Web form with the repository URL                                     | Check page (paid options) | not submitted |
-| 5   | mcp.directory         | https://mcp.directory/submit                                  | Paste the repository URL                                             | Free                      | not submitted |
+| 2   | Glama                 | https://glama.ai/mcp/servers                                  | "Add MCP Server" with the GitHub repository URL                      | Free (paid boost exists)  | submitted 2026-12-27: https://glama.ai/mcp/servers/rpchost/pg-guard-mcp |
+| 3   | mcpservers.org        | https://mcpservers.org/submit                                 | Web form: name, category, description, link, email                   | Free review (up to 2 wk)  | submitted 2026-12-27 |
+| 4   | mcp.so                | https://mcp.so/submit                                         | Web form with the repository URL                                     | Check page (paid options) | submitted 2026-12-27 |
+| 5   | mcp.directory         | https://mcp.directory/submit                                  | Paste the repository URL                                             | Free                      | submitted 2026-12-27 |
 | 6   | Awesome MCP Servers   | https://github.com/punkpeye/awesome-mcp-servers               | Pull request that adds one line in the Database category             | Free                      | not submitted |
-| 7   | Stormproof            | https://stormproofmcp.com/submit                              | Web form                                                             | Free                      | not submitted |
-| 8   | Developers Digest     | https://mcp.developersdigest.tech/submit                      | GitHub issue or pull request                                         | Free                      | not submitted |
-| 9   | MCP Server Hub        | https://mcpserverhub.com/submit                               | Web form                                                             | Free                      | not submitted |
-| 10  | MCP Server Spot       | https://mcpserverspot.com/submit                              | Web form                                                             | Free                      | not submitted |
+| 7   | Stormproof            | https://stormproofmcp.com/submit                              | Web form                                                             | Free                      | submitted 2026-12-27 |
+| 8   | Developers Digest     | https://mcp.developersdigest.tech/submit                      | GitHub issue or pull request                                         | Free                      | submitted 2026-12-27 |
+| 9   | MCP Server Hub        | https://mcpserverhub.com/submit                               | Web form                                                             | Free                      | submitted 2026-12-27 |
+| 10  | MCP Server Spot       | https://mcpserverspot.com/submit                              | Web form                                                             | Free                      | submitted 2026-12-27 |
 
 Notes:
 
