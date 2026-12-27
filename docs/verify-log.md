@@ -1730,3 +1730,34 @@ Host: Windows. The maintainer did the GitHub release, npm publish and `mcp-publi
 - Awesome MCP Servers pull request: still open (maintainer step).
 - Manual client test with Claude Desktop or Claude Code: still open.
 - Acceptance by the other directories: not confirmed yet.
+
+## 2026-12-27 - Awesome MCP Servers backlink
+
+Host: Windows, Git Bash.
+
+### Changes
+
+- `README.md`: Glama badge in the header badge block and a short "Glama listing" section with
+  the listing link, the quality score and the online test with MCP Inspector.
+- `docs/directory-submissions.md`: row 6 status and new step 2 (fork, line to add, position after
+  `Rheopyrin/db-access-mcp`, commit message, PR description note).
+- `PLAN.md`: status header and section 13 item 31.
+
+### What was checked
+
+- `CONTRIBUTING.md` of `punkpeye/awesome-mcp-servers` (read on 2026-12-27): the PR must include a
+  backlink to the Glama listing (a README badge is accepted) and a note about it in the PR
+  description. The list asks for alphabetical order inside each category and one server per line.
+- The `Databases` section of that README was read on 2026-12-27; the new line goes between
+  `Rheopyrin/db-access-mcp` and `Rufflet/mysql-legacy-mcp`.
+- `https://glama.ai/mcp/servers/rpchost/pg-guard-mcp/badges/score.svg` returned HTTP 200.
+
+### Checks run
+
+- `pnpm format:check` and `pnpm docs:check`: pass.
+- No code changed, so unit and integration tests were not run again.
+
+### Not done
+
+- The pull request to `punkpeye/awesome-mcp-servers`: maintainer step (fork and PR from the
+  maintainer's GitHub account).

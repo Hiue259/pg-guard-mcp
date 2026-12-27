@@ -43,8 +43,8 @@ publisher for `rpchost/pg-guard-mcp` and `release.yml` is set on npmjs.com; vers
 published through it on 2026-12-26 with no npm token, and the `NPM_TOKEN` secret and the npm token
 are deleted (section 13 item 27).
 Version 0.1.2 was published to npm and to the Official MCP Registry on 2026-12-27 (item 30).
-Still open: the Awesome MCP Servers pull request (item 29), the manual test with Claude Desktop
-or Claude Code, and the post-release items in section 9.
+Still open: the Awesome MCP Servers pull request (item 29; the README backlink is ready, item 31),
+the manual test with Claude Desktop or Claude Code, and the post-release items in section 9.
 
 ---
 
@@ -608,3 +608,10 @@ lower(country) FROM customers` failed with `INTERNAL_POLICY_MISMATCH`; (b) the v
     published 2026-12-27 17:14 UTC. The merged branch `release-0.1.2-mcp-registry` is deleted.
     `docs/directory-submissions.md` table row 1 and `docs/verify-log.md` updated;
     `pnpm format:check` and `pnpm docs:check` pass.
+31. On 2026-12-27 the Glama backlink for Awesome MCP Servers was added to `README.md`: a Glama
+    badge under the header badges and a short "Glama listing" section (tools and quality score,
+    online test with MCP Inspector). `CONTRIBUTING.md` of `punkpeye/awesome-mcp-servers` (checked
+    on 2026-12-27) requires this backlink and a note in the PR description. The Glama badge URL
+    returned HTTP 200. `docs/directory-submissions.md`: row 6 status and new step 2 with the exact
+    list line, position and PR text. `docs/verify-log.md` updated. `pnpm format:check` and
+    `pnpm docs:check` pass. The pull request is not sent yet (maintainer step).
