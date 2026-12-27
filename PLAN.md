@@ -9,7 +9,7 @@ This plan does not change the scope of the source plan.
 It adds the part the source plan does not have: folder structure, module rules, design rules,
 security mapping, verify-first list, risks and status tracking.
 
-Status: M0 to M8 are done and pushed (latest commit `a46d88e`, 2026-12-27). CI has an integration job
+Status: M0 to M8 are done and pushed (latest merged PR #10, `6af705f`, 2026-12-27). CI has an integration job
 for PostgreSQL 16, 17 and 18. It passed for the M7 review work (the maintainer pushed it as commits
 cc2f79f and 3f82c2f; the second commit message says "Implement M8" but its content is the M7 review
 fixes). The last recorded green CI run is on `9a3c124` (2026-12-25, section 13 item 24). The CI
@@ -42,8 +42,9 @@ similar to the existing npm package `pgguard-mcp`; the npm package name is now
 publisher for `rpchost/pg-guard-mcp` and `release.yml` is set on npmjs.com; version 0.1.1 was
 published through it on 2026-12-26 with no npm token, and the `NPM_TOKEN` secret and the npm token
 are deleted (section 13 item 27).
-Still open: the Awesome MCP Servers pull request and the Official MCP Registry publish (item
-29), the manual test with Claude Desktop or Claude Code, and the post-release items in section 9.
+Still open: the Awesome MCP Servers pull request, the 0.1.2 npm release and the Official MCP
+Registry publish (item 29, item 30), the manual test with Claude Desktop or Claude Code, and the
+post-release items in section 9.
 
 ---
 
@@ -591,3 +592,11 @@ lower(country) FROM customers` failed with `INTERNAL_POLICY_MISMATCH`; (b) the v
     `package.json` and a new npm version) and Awesome MCP Servers (pull request). Acceptance by
     the directories is not confirmed yet. `docs/directory-submissions.md` table updated;
     `pnpm format:check` and `pnpm docs:check` pass.
+30. On 2026-12-27 the MCP Registry files were added for version 0.1.2:
+    `"mcpName": "io.github.rpchost/pg-guard-mcp"` in `package.json`, `server.json` in the
+    repository root (schema `2025-12-11`, npm package `@rpchost/pg-guard-mcp` 0.1.2, stdio
+    transport, description of 93 characters), and version 0.1.2 in `package.json`, `SERVER_INFO`,
+    `CHANGELOG.md`, `README.md` and `docs/launch-article.md`. No runtime behavior changed. The
+    registry reads `mcpName` from the published npm package, so the 0.1.2 release must come
+    first; `mcp-publisher publish` needs the maintainer's GitHub login. `docs/directory-submissions.md`
+    steps updated to match. `pnpm check` and `pnpm format:check` pass.

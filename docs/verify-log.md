@@ -1670,3 +1670,29 @@ Host: Windows, Git Bash. The maintainer sent the forms from the browser.
 
 - `pnpm format:check` and `pnpm docs:check`: pass.
 - No code changed, so unit and integration tests were not run again.
+
+## 2026-12-27 - MCP Registry files and version 0.1.2
+
+Host: Windows, Node v26.13.0, pnpm 12.30.1, Git Bash.
+
+### Changes
+
+- `package.json`: version `0.1.2`; new `"mcpName": "io.github.rpchost/pg-guard-mcp"`.
+- `server.json`: new file for the Official MCP Registry (schema `2025-12-11`). Name matches
+  `mcpName`; npm package `@rpchost/pg-guard-mcp` 0.1.2; stdio transport; description is 93
+  characters (limit is 100). Schema URL and fields checked against the registry quickstart on
+  2026-12-27.
+- `src/mcp/server.ts`: `SERVER_INFO.version` is `0.1.2` (a test keeps it equal to `package.json`).
+- `CHANGELOG.md`: new `## [0.1.2] - 2026-12-27` section (no runtime change since 0.1.1).
+- `README.md` and `docs/launch-article.md`: version 0.1.2.
+- `docs/directory-submissions.md`: Registry steps now start from the files in the repo and list
+  the release step first.
+- `PLAN.md`: header, open items and section 13 item 30.
+
+### Checks run
+
+- `pnpm check` (lint, typecheck, unit tests, boundaries, build, `docs:check`): pass.
+- `pnpm format:check`: pass.
+- `mcp-publisher validate` and `mcp-publisher publish`: not run (`mcp-publisher` is not installed
+  on this host; publish also needs the maintainer's GitHub login and a published 0.1.2 on npm).
+- Integration tests were not run again (no database-layer change).

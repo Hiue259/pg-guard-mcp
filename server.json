@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rpchost/pg-guard-mcp",
+  "title": "pg-guard-mcp",
+  "description": "Read-only PostgreSQL MCP server with SQL validation, column masking, limits and an audit log.",
+  "repository": {
+    "url": "https://github.com/rpchost/pg-guard-mcp",
+    "source": "github"
+  },
+  "version": "0.1.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@rpchost/pg-guard-mcp",
+      "version": "0.1.2",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

@@ -17,7 +17,7 @@ audit log.
 A 15-second cut of `pnpm demo` (selected lines from a real run): startup self-checks pass, attack
 cases are rejected, allowed rows come back masked, and the audit chain verifies.
 
-Version 0.1.1 is a local **stdio** server for PostgreSQL 16, 17 and 18. It is read-only by design:
+Version 0.1.2 is a local **stdio** server for PostgreSQL 16, 17 and 18. It is read-only by design:
 there is no write path, not even behind a flag.
 
 ## Quick start (about 5 minutes)
