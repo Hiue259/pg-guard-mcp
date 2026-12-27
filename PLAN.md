@@ -57,7 +57,7 @@ An LLM can query a database only through guardrails:
 Goal: a credible, security-focused open-source project for AI recruiters and clients.
 **Security and engineering quality are the product.**
 
-Release scope: **v0.1.0 is a local stdio server only.**
+Release scope: **the v0.1.x line is a local stdio server only.**
 HTTP transport, OAuth and all other extras are deferred (see section 12).
 Non-goals and honest limits are in source sections 1.2 and 1.3. They must also appear in the README.
 

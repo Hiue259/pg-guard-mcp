@@ -232,7 +232,7 @@ Read this list before you deploy the server. These limits are part of the design
   PostgreSQL logs and statistics.
 - **`jsonb` columns cannot be masked per key.** Mark the whole column `allowed` or `denied`.
 - **No HTTP transport, OAuth, write access, `SELECT *`, recursive CTEs, `generate_series`, cost
-  guard or `hash` masking** in v0.1.0. These are planned for v0.2 or later.
+  guard or `hash` masking** in v0.1.x. These are planned for v0.2 or later.
 
 ## Security
 

@@ -154,7 +154,7 @@ the logger. If stderr breaks, later log lines are lost and the server keeps serv
 
 - Manual test with Claude Desktop or Claude Code (open since M6).
 - Release steps still open: the demo GIF, the launch article and directory submissions (see
-  `PLAN.md`). npm publish with provenance is done: `@rpchost/pg-guard-mcp` 0.1.0 is published; the
+  `PLAN.md`). npm publish with provenance is done: `@rpchost/pg-guard-mcp` 0.1.1 is published; the
   `Release` workflow now uses npm trusted publishing (OIDC) and no `NPM_TOKEN` secret.
 - V6: bad-certificate and wrong-hostname checks done in `tests/integration/tls.test.ts` (test CA, no product CA option).
 - M7 checks done: coverage gate in CI, mutation gate over all validator files, nightly fuzz

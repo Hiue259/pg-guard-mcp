@@ -1,6 +1,6 @@
 # Policy Reference
 
-Status: v0.1.0. This is the reference for `pg-guard.config.yaml` (or `.yml` / `.json`), the SQL
+Status: v0.1.x. This is the reference for `pg-guard.config.yaml` (or `.yml` / `.json`), the SQL
 rules, the reason codes and the CLI.
 
 ## 1. Config file
@@ -76,7 +76,7 @@ audit:
 
 Use `passwordEnv` or `passwordFile`, not both. If neither is set, the driver falls back to
 `PGPASSWORD` (standard `pg` behavior). Client certificates and `PGPASSFILE` are not part of the
-v0.1.0 config schema.
+v0.1.x config schema.
 
 A secret file is read through one open handle: it must be a regular file, at most 4 KB, and on
 POSIX it must not be group- or world-writable or world-readable. The same handle is used for the
@@ -140,7 +140,7 @@ Behavior:
 - `keepDomain: true` → `***` plus the text from the last `@` (for example `***@example.com`). A
   value without a usable `@domain` becomes `[REDACTED]`.
 - NULL stays NULL for `redact` and `partial`; `null` returns NULL for every value.
-- `hash` is not available in v0.1.0 (deferred: equality and brute-force oracles).
+- `hash` is not available in v0.1.x (deferred: equality and brute-force oracles).
 
 Masked columns may only be plain select items (`SELECT email` or `SELECT email AS contact`). They
 are rejected in filters, joins, `GROUP BY`, `HAVING`, `ORDER BY`, window clauses, expressions,
@@ -165,7 +165,7 @@ The built-in list (72 names) is in [function-allowlist.md](function-allowlist.md
   start otherwise;
 - `count(*)`, set-returning functions in `FROM`, variadic calls and other call forms are rejected.
 
-### 1.5 Validator rules (fixed in v0.1.0)
+### 1.5 Validator rules (fixed in v0.1.x)
 
 These are not configurable:
 
