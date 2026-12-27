@@ -11,6 +11,7 @@ audit log.
 [![npm](https://img.shields.io/npm/v/@rpchost/pg-guard-mcp.svg)](https://www.npmjs.com/package/@rpchost/pg-guard-mcp)
 [![node](https://img.shields.io/node/v/@rpchost/pg-guard-mcp.svg)](https://nodejs.org/en/about/releases/)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![pg-guard-mcp on Glama](https://glama.ai/mcp/servers/rpchost/pg-guard-mcp/badges/score.svg)](https://glama.ai/mcp/servers/rpchost/pg-guard-mcp)
 
 ![pg-guard-mcp demo: attack cases are rejected by layer and with a reason code, allowed rows come back masked, and the audit chain verifies](docs/demo.gif)
 
@@ -262,6 +263,12 @@ data only and removes the container when it ends (`--keep` leaves it running).
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change the validator, executor, policy compiler
 or audit log.
+
+## Glama listing
+
+The [pg-guard-mcp listing on Glama](https://glama.ai/mcp/servers/rpchost/pg-guard-mcp) lets you
+browse the tools and check the quality score, and test the server online with
+[MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Documentation
 
