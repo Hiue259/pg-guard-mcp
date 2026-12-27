@@ -9,7 +9,7 @@ This plan does not change the scope of the source plan.
 It adds the part the source plan does not have: folder structure, module rules, design rules,
 security mapping, verify-first list, risks and status tracking.
 
-Status: M0 to M8 are done and pushed (latest merged PR #10, `6af705f`, 2026-12-27). CI has an integration job
+Status: M0 to M8 are done and pushed (latest merged PR #11, `6626df8`, 2026-12-27). CI has an integration job
 for PostgreSQL 16, 17 and 18. It passed for the M7 review work (the maintainer pushed it as commits
 cc2f79f and 3f82c2f; the second commit message says "Implement M8" but its content is the M7 review
 fixes). The last recorded green CI run is on `9a3c124` (2026-12-25, section 13 item 24). The CI
@@ -42,9 +42,9 @@ similar to the existing npm package `pgguard-mcp`; the npm package name is now
 publisher for `rpchost/pg-guard-mcp` and `release.yml` is set on npmjs.com; version 0.1.1 was
 published through it on 2026-12-26 with no npm token, and the `NPM_TOKEN` secret and the npm token
 are deleted (section 13 item 27).
-Still open: the Awesome MCP Servers pull request, the 0.1.2 npm release and the Official MCP
-Registry publish (item 29, item 30), the manual test with Claude Desktop or Claude Code, and the
-post-release items in section 9.
+Version 0.1.2 was published to npm and to the Official MCP Registry on 2026-12-27 (item 30).
+Still open: the Awesome MCP Servers pull request (item 29), the manual test with Claude Desktop
+or Claude Code, and the post-release items in section 9.
 
 ---
 
@@ -600,3 +600,11 @@ lower(country) FROM customers` failed with `INTERNAL_POLICY_MISMATCH`; (b) the v
     registry reads `mcpName` from the published npm package, so the 0.1.2 release must come
     first; `mcp-publisher publish` needs the maintainer's GitHub login. `docs/directory-submissions.md`
     steps updated to match. `pnpm check` and `pnpm format:check` pass.
+    PR #11 merged the change (`6626df8`). The maintainer created the signed tag `v0.1.2` on `main`
+    and published the GitHub release `v0.1.2` on 2026-12-27. The `Release` workflow finished with
+    result success and npm shows `@rpchost/pg-guard-mcp` 0.1.2 (`latest`). The maintainer then ran
+    `mcp-publisher validate`, `login github` and `publish` (v1.8.45 on Windows). The registry API
+    returns `io.github.rpchost/pg-guard-mcp` 0.1.2 with status `active`, `isLatest: true`,
+    published 2026-12-27 17:14 UTC. The merged branch `release-0.1.2-mcp-registry` is deleted.
+    `docs/directory-submissions.md` table row 1 and `docs/verify-log.md` updated;
+    `pnpm format:check` and `pnpm docs:check` pass.

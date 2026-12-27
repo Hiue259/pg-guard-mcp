@@ -40,7 +40,7 @@ what was sent. "Submitted" means the form was sent, not that the listing is live
 
 | #   | Directory             | Where to submit                                                | How                                                                  | Cost                      | Status        |
 | --- | --------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------- | ------------- |
-| 1   | Official MCP Registry | https://modelcontextprotocol.io/registry/quickstart           | `mcp-publisher` CLI with GitHub login (see step 1 below)             | Free                      | not submitted |
+| 1   | Official MCP Registry | https://modelcontextprotocol.io/registry/quickstart           | `mcp-publisher` CLI with GitHub login (see step 1 below)             | Free                      | submitted 2026-12-27: live as `io.github.rpchost/pg-guard-mcp` 0.1.2 |
 | 2   | Glama                 | https://glama.ai/mcp/servers                                  | "Add MCP Server" with the GitHub repository URL                      | Free (paid boost exists)  | submitted 2026-12-27: https://glama.ai/mcp/servers/rpchost/pg-guard-mcp |
 | 3   | mcpservers.org        | https://mcpservers.org/submit                                 | Web form: name, category, description, link, email                   | Free review (up to 2 wk)  | submitted 2026-12-27 |
 | 4   | mcp.so                | https://mcp.so/submit                                         | Web form with the repository URL                                     | Check page (paid options) | submitted 2026-12-27 |
@@ -61,10 +61,11 @@ Notes:
 
 ## Step 1: Official MCP Registry
 
-The code and files are ready (2026-12-27): `package.json` has
+Published on 2026-12-27 as `io.github.rpchost/pg-guard-mcp` version 0.1.2 (status `active`,
+latest). The steps below are kept for the next version. `package.json` has
 `"mcpName": "io.github.rpchost/pg-guard-mcp"` and `server.json` is in the repository root. The
-registry reads `mcpName` from the published npm package, not from GitHub, so version 0.1.2 must be
-on npm first.
+registry reads `mcpName` from the published npm package, not from GitHub, so the npm version must
+be published first.
 
 1. Publish version 0.1.2 to npm through the normal release flow: merge the PR, create the signed
    `v0.1.2` tag on `main`, create the GitHub release and publish it. The `Release` workflow

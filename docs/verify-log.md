@@ -1696,3 +1696,37 @@ Host: Windows, Node v26.13.0, pnpm 12.30.1, Git Bash.
 - `mcp-publisher validate` and `mcp-publisher publish`: not run (`mcp-publisher` is not installed
   on this host; publish also needs the maintainer's GitHub login and a published 0.1.2 on npm).
 - Integration tests were not run again (no database-layer change).
+
+## 2026-12-27 - Version 0.1.2 release and MCP Registry publish
+
+Host: Windows. The maintainer did the GitHub release, npm publish and `mcp-publisher` steps.
+
+### Result
+
+- PR #11 merged (`6626df8`); the remote branch `release-0.1.2-mcp-registry` was deleted.
+- GitHub Actions: the `Release` workflow for `v0.1.2` finished with result `success`; `CI` and
+  `CodeQL` for the PR #11 merge commit also finished with result `success` (GitHub API).
+- `npm view @rpchost/pg-guard-mcp version` prints `0.1.2`.
+- `mcp-publisher` v1.8.45 (Windows amd64): `validate` said `server.json is valid`; `login github`
+  succeeded; `publish` said `Successfully published` for `io.github.rpchost/pg-guard-mcp@0.1.2`.
+- Registry API (`https://registry.modelcontextprotocol.io/v0/servers?search=io.github.rpchost/pg-guard-mcp`)
+  returned one server: `io.github.rpchost/pg-guard-mcp` 0.1.2, npm package
+  `@rpchost/pg-guard-mcp` 0.1.2, stdio, status `active`, `isLatest: true`, published
+  2026-12-27 17:14:13 UTC.
+
+### Changes
+
+- `docs/directory-submissions.md`: table row 1 is now `submitted 2026-12-27` with the registry
+  name and version; step 1 says it is published and keeps the steps for the next version.
+- `PLAN.md`: status header, open items and section 13 item 30.
+
+### Checks run
+
+- `pnpm format:check` and `pnpm docs:check`: pass.
+- No code changed, so unit and integration tests were not run again.
+
+### Not done
+
+- Awesome MCP Servers pull request: still open (maintainer step).
+- Manual client test with Claude Desktop or Claude Code: still open.
+- Acceptance by the other directories: not confirmed yet.
