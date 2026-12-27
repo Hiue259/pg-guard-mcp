@@ -7,7 +7,7 @@ asks for something it should not see, or something it should not do?**
 `pg-guard-mcp` is an open-source Model Context Protocol (MCP) server for PostgreSQL. It lets an LLM
 read a database through three small tools, and it refuses everything else by default. The package is
 on npm as [`@rpchost/pg-guard-mcp`](https://www.npmjs.com/package/@rpchost/pg-guard-mcp) (version
-0.1.1) and the code is on
+0.1.2) and the code is on
 [GitHub](https://github.com/rpchost/pg-guard-mcp) under Apache-2.0.
 
 ![The demo: attack cases are rejected by layer and with a reason code, allowed rows come back masked, and the audit chain verifies](demo.gif)

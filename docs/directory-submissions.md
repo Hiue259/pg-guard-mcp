@@ -61,48 +61,27 @@ Notes:
 
 ## Step 1: Official MCP Registry
 
-This one needs a small code change before it works. The registry checks that the published npm
-package contains the same server name, through a new `mcpName` field in `package.json`. The value
-must match the `name` in `server.json` and use the GitHub namespace `io.github.rpchost/<name>`.
+The code and files are ready (2026-12-27): `package.json` has
+`"mcpName": "io.github.rpchost/pg-guard-mcp"` and `server.json` is in the repository root. The
+registry reads `mcpName` from the published npm package, not from GitHub, so version 0.1.2 must be
+on npm first.
 
-1. Add `"mcpName": "io.github.rpchost/pg-guard-mcp"` to `package.json`.
-2. Bump the version and publish it to npm through the normal release flow (signed tag `v*`). The
-   registry reads `mcpName` from the published package, not from GitHub.
-3. Install `mcp-publisher` from the
+1. Publish version 0.1.2 to npm through the normal release flow: merge the PR, create the signed
+   `v0.1.2` tag on `main`, create the GitHub release and publish it. The `Release` workflow
+   publishes to npm with trusted publishing. Wait until npm shows 0.1.2 as `latest`.
+2. Install `mcp-publisher` from the
    [registry releases](https://github.com/modelcontextprotocol/registry/releases) (brew on macOS:
    `brew install mcp-publisher`).
-4. Create `server.json` in the repository root. `mcp-publisher init` writes a draft; the result
-   should look like this:
+3. In the repository root, run `mcp-publisher validate`, then `mcp-publisher login github`, then
+   `mcp-publisher publish`. `publish` opens a browser login and needs the GitHub account that owns
+   `rpchost`.
+4. For each new version: change `version` in `server.json` (top level and in `packages`), in
+   `package.json` and in `SERVER_INFO` (`src/mcp/server.ts`), publish the npm version, then run
+   `mcp-publisher publish` again. A version already published to the registry cannot be changed.
+   Glama and other directories sync from the official registry, so later updates flow from there.
 
-   ```json
-   {
-     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-     "name": "io.github.rpchost/pg-guard-mcp",
-     "title": "pg-guard-mcp",
-     "description": "Security-first PostgreSQL MCP server: read-only validated queries, column masking, resource limits and a tamper-evident audit log.",
-     "repository": {
-       "url": "https://github.com/rpchost/pg-guard-mcp",
-       "source": "github"
-     },
-     "version": "0.1.2",
-     "packages": [
-       {
-         "registryType": "npm",
-         "identifier": "@rpchost/pg-guard-mcp",
-         "version": "0.1.2",
-         "transport": { "type": "stdio" }
-       }
-     ]
-   }
-   ```
-
-5. Run `mcp-publisher validate`, then `mcp-publisher login github`, then `mcp-publisher publish`.
-   `publish` opens a browser login and needs the GitHub account that owns `rpchost`.
-6. Commit `server.json` and add it to the next release. Glama and other directories sync from the
-   official registry, so later updates flow from there.
-
-The version in `server.json` must be a version that is on npm, and it must be unique for each
-publish. A version already published to the registry cannot be changed.
+The `description` in `server.json` must be 100 characters or less. The file uses the
+`2025-12-11` schema URL from the registry quickstart.
 
 ## After each submission
 

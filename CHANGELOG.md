@@ -4,6 +4,15 @@ All notable changes to this project are recorded in this file. The format follow
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-27
+
+### Added
+
+- `"mcpName": "io.github.rpchost/pg-guard-mcp"` in `package.json` and a `server.json` file in the
+  repository root for the Official MCP Registry.
+- The package version in `package.json` and `SERVER_INFO` is `0.1.2`. No runtime behavior changed
+  since `0.1.1`.
+
 ## [0.1.1] - 2026-12-26
 
 ### Changed

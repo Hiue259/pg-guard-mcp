@@ -3,7 +3,7 @@ import { registerTools } from "./tools.js";
 import type { ServerDeps } from "./types.js";
 
 /** Static server identity. Keep in step with package.json version. */
-export const SERVER_INFO = { name: "pg-guard-mcp", version: "0.1.1" } as const;
+export const SERVER_INFO = { name: "pg-guard-mcp", version: "0.1.2" } as const;
 
 /** tools/list is static for the process lifetime and depends on the connected user's policy. */
 export const TOOLS_LIST_CACHE_HINT = { ttlMs: 60_000, cacheScope: "private" } as const;
