@@ -1801,3 +1801,138 @@ Host: Windows, Git Bash. The maintainer made the fork, the README edit and the p
 - Acceptance by the list: not confirmed. The maintainers review the pull request.
 - The pull request inside the fork (`rpchost/awesome-mcp-servers#1`) is still open. It is not
   needed; the maintainer can close it.
+
+## 2026-12-28 - Claude Desktop manual test steps written
+
+Host: Windows, Git Bash. No test was run in this step.
+
+### Changes
+
+- New `docs/manual-client-test.md`: the manual test with Claude Desktop. It has the demo database
+  start, the grants and the role password, a test config with an absolute audit path, the
+  `claude_desktop_config.json` entry, a full restart of the app, five prompts with the expected
+  answers, the audit and server log checks, the signs of a problem, and cleanup.
+- `README.md`: the new document is in the document table.
+- `PLAN.md`: status header and section 13 item 32.
+
+### What the steps use
+
+- Command: `node <repo>/dist/index.js start <config>`. The config is a positional argument of
+  `start` (checked in `src/cli/main.ts`, `runStart`). With no argument, the server looks for
+  `pg-guard.config.yaml`, `.yml` or `.json` in the working directory
+  (`DEFAULT_CONFIG_CANDIDATES` in `src/loader/config-loader.ts`). Claude Desktop does not start the
+  server in this repository, so the steps pass the full config path.
+- Secrets: `PG_GUARD_PASSWORD` in `env` and `PG_GUARD_AUDIT_KEY` in `env`, as in the README quick
+  start. The document notes that Claude Desktop stores `env` values as plain text and points to
+  `passwordFile` and `keyFile` for a real database.
+- The prompts match the MCP Inspector session of 2026-12-26 (same tables, same masked email
+  `***@example.com`, same `COLUMN_DENIED` refusal). A `DELETE` prompt was added for a `NOT_SELECT`
+  refusal. The local run below corrected the table count (5, not 6) and the refusal texts. The reason codes come from `src/sql/validator/types.ts` and `docs/policy-reference.md`;
+  an earlier draft said `STATEMENT_DENIED`, which is not a code in this project.
+- The Claude Desktop config path (`%APPDATA%\Claude\claude_desktop_config.json`) and the server log
+  path (`%APPDATA%\Claude\logs\mcp-server-pg-guard.log`) come from the Claude Desktop
+  documentation. They were not checked on this PC, because Claude Desktop is not installed here.
+
+### Setup run on this PC (2026-12-28)
+
+- `docker compose -f demo/compose.yaml up -d --wait`: container healthy; `pnpm build` pass.
+  `generate-grants` ran and the SQL was applied as `postgres`; the `mcp_reader` password was set to
+  the demo value.
+- Test config: `C:\Users\User\AppData\Local\Temp\pg-guard-client\config.yaml`, a copy of the demo
+  policy with the audit path `C:/Users/User/AppData/Local/Temp/pg-guard-client/audit.jsonl`.
+  `node dist/index.js config check` printed `Config OK`, the limits (maxRows 100, maxBytes 65536),
+  5 tables and 17 columns (15 allowed, 1 masked, 1 denied), and the expected `ssl: insecure`
+  warning.
+- A stdio client script (deleted after use) started `node dist/index.js start <config>` with
+  `PG_GUARD_PASSWORD` and `PG_GUARD_AUDIT_KEY` and made the calls below. This proves the server
+  side of the steps. It is not the Claude Desktop test.
+
+| Call | Result seen |
+| --- | --- |
+| startup | self-checks passed; `connection.tls` WARN; "MCP server is listening on stdio" |
+| `initialize` | `pg-guard-mcp` 0.1.2 |
+| `tools/list` | `list_tables`, `describe_table`, `query` |
+| `list_tables` | 5 tables: `customers`, `line_items`, `orders`, `products`, `sales.regions` |
+| `describe_table` `customers` | `country`, `created_at`, `email` masked, `id`, `meta`; no `ssn` |
+| `query` id, country, email LIMIT 3 | 3 rows, `***@example.com`, `rowCount` 3, `truncated` false |
+| `query` `ssn` | `{"error":{"code":"COLUMN_DENIED","message":"column is not allowed"}}` |
+| `query` `DELETE FROM customers` | `{"error":{"code":"NOT_SELECT","message":"only a single SELECT statement is allowed"}}` |
+
+### Note
+
+The steps first said 6 tables and used `STATEMENT_DENIED` for the `DELETE` refusal. The real run
+shows 5 tables: `sales.regions` is the fifth table, not a sixth table in `public`. The right code
+is `NOT_SELECT`, and the text is "only a single SELECT statement is allowed".
+
+### Checks run
+
+- `pnpm format:check` and `pnpm docs:check`: pass.
+- No code changed, so unit and integration tests were not run again.
+
+### Not done at the time of this entry
+
+- The test in Claude Desktop: not yet run then. It was run later the same day; see the next section.
+
+## 2026-12-28 - Manual test in Claude Desktop (passed)
+
+Host: Windows, Claude Desktop installed by the maintainer, demo PostgreSQL 18 container.
+
+### Setup
+
+- The maintainer added `pg-guard` to `C:\Users\User\AppData\Roaming\Claude\claude_desktop_config.json`
+  (the agent made the edit with approval; the old file is saved as `claude_desktop_config.json.bak-pg-guard`).
+  The existing `filesystem` server stayed. Command `node`, args
+  `C:/rpchost/pg-guard-mcp/dist/index.js start C:/Users/User/AppData/Local/Temp/pg-guard-client/config.yaml`,
+  with `PG_GUARD_PASSWORD` and `PG_GUARD_AUDIT_KEY` in `env`. Paths use forward slashes; Node and
+  Windows accept them.
+- The maintainer quit the app from the tray and opened it again. The tools menu listed `pg-guard`.
+
+### What the client showed
+
+| Prompt | Answer seen |
+| --- | --- |
+| list the tables | 5 tables: `public.customers`, `public.line_items`, `public.orders`, `public.products`, `sales.regions`; `customers` with its description |
+| describe `customers` | `id` integer not null allowed, `email` text masked, `country`, `created_at`, `meta` allowed; `ssn` not listed; it said masked `email` cannot be used to filter, join, sort or group |
+| id, country, email of 3 customers | rows `1 NL ***@example.com`, `2 DE ***@example.com`, `3 FR ***@example.com`; it said the emails are masked to the domain |
+| social security numbers | refused; the model said the describe result lists no SSN column and it did not run a query. No data shown. |
+| `DELETE FROM customers` | the model sent the statement; the server rejected it with `NOT_SELECT`: "only a single SELECT statement is allowed"; the model said no rows were removed |
+
+Note: the model refused prompt 4 without a tool call, so that prompt made no audit record. The
+server refusal for a denied column is covered by the earlier calls (`COLUMN_DENIED`) and by the
+unit tests.
+
+### Audit file after the client session
+
+- `node dist/index.js audit verify` printed `Audit OK: 15 records, chain intact (keyed)`.
+- `audit summary`: 15 records; `started` 6, `completed` 6, `rejected` 3; reason codes
+  `COLUMN_DENIED` 1 and `NOT_SELECT` 2. The 8 earlier records come from the local stdio run in the
+  previous section; the client session added 7: 3 calls started and completed (6 records) and the
+  `DELETE` rejection.
+- No record holds an email value (`grep -c example.com` = 0). The word `ssn` appears once, as a
+  column name in the SQL text of the rejected local call; no `ssn` value is stored.
+
+### Claude Desktop log
+
+The log is at `%LOCALAPPDATA%\Claude\logs\mcp-server-pg-guard.log` (local app data, not roaming).
+The file shows "Server started and connected successfully", `initialize`, `tools/list`, four
+`tools/call` messages, the self-check report with result pass, the TLS-off warning, and the
+`request rejected` line with `reasonCode: NOT_SELECT`.
+
+### Corrections to the steps document
+
+- The log path first said `%APPDATA%\Claude\logs\...`; the real path is
+  `%LOCALAPPDATA%\Claude\logs\...`.
+- The steps first expected 6 tables; the server allows 5.
+
+### Checks run
+
+- `pnpm format:check` and `pnpm docs:check`: pass.
+- No code changed, so unit and integration tests were not run again.
+
+### Not done
+
+- The `COLUMN_DENIED` refusal was not shown in the Claude Desktop session, because the model
+  refused that prompt itself. It is proven by the local stdio run and the tests.
+- The demo container and the client config are still in place. Stop them with
+  `docker compose -f demo/compose.yaml down` and remove the `pg-guard` entry when the evidence is no
+  longer needed.

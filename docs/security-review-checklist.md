@@ -152,7 +152,8 @@ the logger. If stderr breaks, later log lines are lost and the server keeps serv
 
 ## Open items after this review (not security bugs)
 
-- Manual test with Claude Desktop or Claude Code (open since M6).
+- Manual test with Claude Desktop: done on 2026-12-28 with all five calls as expected (steps in
+  `docs/manual-client-test.md`, result in `docs/verify-log.md`).
 - Release steps: the demo GIF, the launch article and the directory submission kit are done
   (`docs/demo.gif`, `docs/launch-article.md`, `docs/directory-submissions.md`). Sending the
   directory submissions is still open (needs the maintainer's accounts; see `PLAN.md`). npm
