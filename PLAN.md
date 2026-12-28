@@ -46,8 +46,9 @@ Version 0.1.2 was published to npm and to the Official MCP Registry on 2026-12-2
 The Awesome MCP Servers pull request was sent on 2026-12-28:
 https://github.com/punkpeye/awesome-mcp-servers/pull/25320 (item 31).
 The manual test with Claude Desktop passed on 2026-12-28 (item 33; the steps are in
-`docs/manual-client-test.md`). Still open: the acceptance by the list, and the post-release items
-in section 9.
+`docs/manual-client-test.md`). The GitHub About text and five `good first issue` drafts are ready in
+`docs/contributor-issues.md` and wait for the maintainer to paste them (item 34). Still open: the
+acceptance by the list, and the post-release items in section 9.
 
 ---
 
@@ -647,3 +648,12 @@ lower(country) FROM customers` failed with `INTERNAL_POLICY_MISMATCH`; (b) the v
     successfully", the self-check report with result pass and the TLS-off warning. This closes the
     manual client test blocker. `docs/manual-client-test.md` (log path), `docs/verify-log.md` and
     `docs/security-review-checklist.md` updated; `pnpm format:check` and `pnpm docs:check` pass.
+34. On 2026-12-28 the launch work for outside contributors was prepared: the text for the GitHub
+    About box (description and 10 topics) and five `good first issue` drafts (Cursor setup,
+    `passwordFile` and `keyFile` example, `audit summary --json`, a `version` command, a minimal
+    example config), each with scope, files, acceptance criteria and a note on what is out of scope.
+    The GitHub API showed on the same day: the repo is public, Apache-2.0, the About description is
+    empty, there are no topics, no open issues and Discussions are off; the labels
+    `good first issue` and `help wanted` exist; the repo has 0 stars and 0 forks. The maintainer
+    pastes the text and the issues in the web UI. `docs/contributor-issues.md` and the README
+    document table updated; `pnpm format:check` and `pnpm docs:check` pass.
