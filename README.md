@@ -282,6 +282,7 @@ browse the tools and check the quality score, and test the server online with
 | [docs/threat-model.md](docs/threat-model.md)                           | Assets, actors, threats and trust boundaries                             |
 | [docs/architecture.md](docs/architecture.md)                           | Modules, boundaries and the request pipeline                             |
 | [docs/security-review-checklist.md](docs/security-review-checklist.md) | Review questions per sensitive module and findings                       |
+| [docs/manual-client-test.md](docs/manual-client-test.md)               | Steps for the manual test with Claude Desktop                            |
 | [docs/verify-log.md](docs/verify-log.md)                               | Facts checked during each milestone, with test results                   |
 | [CHANGELOG.md](CHANGELOG.md)                                           | Release notes                                                            |
 | [PLAN.md](PLAN.md)                                                     | Working plan and milestone status                                        |
