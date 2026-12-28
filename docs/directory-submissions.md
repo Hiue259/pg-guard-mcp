@@ -45,7 +45,7 @@ what was sent. "Submitted" means the form was sent, not that the listing is live
 | 3   | mcpservers.org        | https://mcpservers.org/submit                                 | Web form: name, category, description, link, email                   | Free review (up to 2 wk)  | submitted 2026-12-27 |
 | 4   | mcp.so                | https://mcp.so/submit                                         | Web form with the repository URL                                     | Check page (paid options) | submitted 2026-12-27 |
 | 5   | mcp.directory         | https://mcp.directory/submit                                  | Paste the repository URL                                             | Free                      | submitted 2026-12-27 |
-| 6   | Awesome MCP Servers   | https://github.com/punkpeye/awesome-mcp-servers               | Pull request that adds one line in the Database category             | Free                      | README Glama link ready; PR not sent |
+| 6   | Awesome MCP Servers   | https://github.com/punkpeye/awesome-mcp-servers               | Pull request that adds one line in the Database category             | Free                      | submitted 2026-12-28: https://github.com/punkpeye/awesome-mcp-servers/pull/25320 |
 | 7   | Stormproof            | https://stormproofmcp.com/submit                              | Web form                                                             | Free                      | submitted 2026-12-27 |
 | 8   | Developers Digest     | https://mcp.developersdigest.tech/submit                      | GitHub issue or pull request                                         | Free                      | submitted 2026-12-27 |
 | 9   | MCP Server Hub        | https://mcpserverhub.com/submit                               | Web form                                                             | Free                      | submitted 2026-12-27 |
@@ -56,8 +56,8 @@ Notes:
 - **PulseMCP** paused new submissions (December 2026). **Smithery** is now part of Arcade and no
   longer takes new stdio servers through the old form. Do not spend time on them now.
 - Awesome MCP Servers asks for a backlink to the Glama listing in the README and a note about
-  it in the PR description. The README now has the Glama badge and a "Glama listing" section
-  (see step 2).
+  it in the PR description. The README now has the Glama badge and a "Glama listing" section.
+  The pull request was sent on 2026-12-28 (see step 2).
 - Do not pay for a listing. All rows above have a free route.
 
 ## Step 1: Official MCP Registry
@@ -87,10 +87,13 @@ The `description` in `server.json` must be 100 characters or less. The file uses
 
 ## Step 2: Awesome MCP Servers
 
-The README has the Glama backlink that the list requires (badge in the header and a "Glama
-listing" section). `CONTRIBUTING.md` in that repository was checked on 2026-12-27. The full steps:
+The pull request was sent on 2026-12-28: https://github.com/punkpeye/awesome-mcp-servers/pull/25320.
+It adds one line and has the Glama note in the description. The README has the Glama backlink that
+the list requires (badge in the header and a "Glama listing" section). `CONTRIBUTING.md` in that
+repository was checked on 2026-12-27. The steps below are kept for a later change:
 
-1. Fork https://github.com/punkpeye/awesome-mcp-servers on GitHub.
+1. Fork https://github.com/punkpeye/awesome-mcp-servers on GitHub. In this repository the fork is
+   `rpchost/awesome-mcp-servers` and the pull request comes from its `main` branch.
 2. In your fork, edit `README.md` in the `### 🗄️ Databases` section. Add the line below after the
    `Rheopyrin/db-access-mcp` line (the list is in alphabetical order).
 3. Commit with the message `Add rpchost/pg-guard-mcp server` and open a pull request to
