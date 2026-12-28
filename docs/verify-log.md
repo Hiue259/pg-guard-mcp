@@ -1761,3 +1761,43 @@ Host: Windows, Git Bash.
 
 - The pull request to `punkpeye/awesome-mcp-servers`: maintainer step (fork and PR from the
   maintainer's GitHub account).
+
+## 2026-12-28 - Awesome MCP Servers pull request
+
+Host: Windows, Git Bash. The maintainer made the fork, the README edit and the pull request.
+
+### Result
+
+- Pull request: https://github.com/punkpeye/awesome-mcp-servers/pull/25320, title
+  `Add rpchost/pg-guard-mcp server`, state `open` (GitHub API, 2026-12-28). Base is
+  `punkpeye/awesome-mcp-servers:main`; head is `rpchost/awesome-mcp-servers:main`.
+- The diff has 1 file (`README.md`), 1 addition and 0 deletions, and `mergeable_state` is `clean`.
+  The new line is in `### 🗄️ Databases`, between `Rheopyrin/db-access-mcp` and
+  `Rufflet/mysql-legacy-mcp`.
+- The PR description has the Glama note: "Glama backlink: the badge in the README header and the
+  'Glama listing' section link to https://glama.ai/mcp/servers/rpchost/pg-guard-mcp".
+
+### What happened before
+
+- The first attempt opened a pull request inside the fork (`rpchost/awesome-mcp-servers#1`) and
+  replaced the `- [redis/mcp-redis]` line by mistake. The fork `main` was then corrected: the
+  redis line is back and the new line sits after `Rheopyrin/db-access-mcp`.
+- A link with `/pulls/1` (plural) opened the pull request search page, not the pull request. The
+  correct form is `/pull/1`.
+
+### Changes
+
+- `docs/directory-submissions.md`: row 6 is now `submitted 2026-12-28` with the PR URL; the notes
+  and step 2 say the pull request was sent.
+- `PLAN.md`: status header and section 13 item 31.
+
+### Checks run
+
+- `pnpm format:check` and `pnpm docs:check`: pass.
+- No code changed, so unit and integration tests were not run again.
+
+### Not done
+
+- Acceptance by the list: not confirmed. The maintainers review the pull request.
+- The pull request inside the fork (`rpchost/awesome-mcp-servers#1`) is still open. It is not
+  needed; the maintainer can close it.

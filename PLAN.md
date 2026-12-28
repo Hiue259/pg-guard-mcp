@@ -9,7 +9,7 @@ This plan does not change the scope of the source plan.
 It adds the part the source plan does not have: folder structure, module rules, design rules,
 security mapping, verify-first list, risks and status tracking.
 
-Status: M0 to M8 are done and pushed (latest merged PR #11, `6626df8`, 2026-12-27). CI has an integration job
+Status: M0 to M8 are done and pushed (latest merged PR #13, `85ac1ae`, 2026-12-27). CI has an integration job
 for PostgreSQL 16, 17 and 18. It passed for the M7 review work (the maintainer pushed it as commits
 cc2f79f and 3f82c2f; the second commit message says "Implement M8" but its content is the M7 review
 fixes). The last recorded green CI run is on `9a3c124` (2026-12-25, section 13 item 24). The CI
@@ -43,8 +43,10 @@ publisher for `rpchost/pg-guard-mcp` and `release.yml` is set on npmjs.com; vers
 published through it on 2026-12-26 with no npm token, and the `NPM_TOKEN` secret and the npm token
 are deleted (section 13 item 27).
 Version 0.1.2 was published to npm and to the Official MCP Registry on 2026-12-27 (item 30).
-Still open: the Awesome MCP Servers pull request (item 29; the README backlink is ready, item 31),
-the manual test with Claude Desktop or Claude Code, and the post-release items in section 9.
+The Awesome MCP Servers pull request was sent on 2026-12-28:
+https://github.com/punkpeye/awesome-mcp-servers/pull/25320 (item 31).
+Still open: its acceptance by the list, the manual test with Claude Desktop or Claude Code, and the
+post-release items in section 9.
 
 ---
 
@@ -614,4 +616,12 @@ lower(country) FROM customers` failed with `INTERNAL_POLICY_MISMATCH`; (b) the v
     on 2026-12-27) requires this backlink and a note in the PR description. The Glama badge URL
     returned HTTP 200. `docs/directory-submissions.md`: row 6 status and new step 2 with the exact
     list line, position and PR text. `docs/verify-log.md` updated. `pnpm format:check` and
-    `pnpm docs:check` pass. The pull request is not sent yet (maintainer step).
+    `pnpm docs:check` pass. The pull request was sent on 2026-12-28:
+    https://github.com/punkpeye/awesome-mcp-servers/pull/25320. It adds one line after
+    `Rheopyrin/db-access-mcp` in the `Databases` section and has the Glama note in the description
+    (checked with the GitHub API on the same day: state `open`, 1 file, 1 addition, 0 deletions,
+    `mergeable_state` clean). The fork is `rpchost/awesome-mcp-servers` and the PR comes from its
+    `main` branch. An earlier attempt opened a pull request inside the fork
+    (`rpchost/awesome-mcp-servers#1`) and replaced the `redis/mcp-redis` line by mistake; the fork
+    `main` was corrected before the pull request was sent. `docs/directory-submissions.md` and
+    `docs/verify-log.md` updated; `pnpm format:check` and `pnpm docs:check` pass.
