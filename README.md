@@ -283,6 +283,7 @@ browse the tools and check the quality score, and test the server online with
 | [docs/architecture.md](docs/architecture.md)                           | Modules, boundaries and the request pipeline                             |
 | [docs/security-review-checklist.md](docs/security-review-checklist.md) | Review questions per sensitive module and findings                       |
 | [docs/manual-client-test.md](docs/manual-client-test.md)               | Steps for the manual test with Claude Desktop                            |
+| [docs/contributor-issues.md](docs/contributor-issues.md)               | GitHub About text and five drafts for `good first issue`                 |
 | [docs/verify-log.md](docs/verify-log.md)                               | Facts checked during each milestone, with test results                   |
 | [CHANGELOG.md](CHANGELOG.md)                                           | Release notes                                                            |
 | [PLAN.md](PLAN.md)                                                     | Working plan and milestone status                                        |

@@ -1933,6 +1933,50 @@ The file shows "Server started and connected successfully", `initialize`, `tools
 
 - The `COLUMN_DENIED` refusal was not shown in the Claude Desktop session, because the model
   refused that prompt itself. It is proven by the local stdio run and the tests.
+
+## 2026-12-28 - Contributor launch text and issue drafts
+
+Host: Windows, Git Bash. No code changed.
+
+### Facts checked with the GitHub API (2026-12-28)
+
+- `rpchost/pg-guard-mcp` is public, license Apache-2.0; `stargazers_count` 0, `forks_count` 0,
+  `subscribers_count` 0, open issues 0.
+- The About description is null and `topics` is an empty list.
+- `has_discussions` is false.
+- Labels include `good first issue`, `help wanted`, `documentation`, `enhancement`, `bug`.
+- `CONTRIBUTING.md` has ground rules, development setup, what CI checks, module boundaries, commit
+  and PR rules, release steps, security reports and the code of conduct. `CODE_OF_CONDUCT.md`,
+  `SECURITY.md`, the two issue templates and the PR template exist.
+
+### Changes
+
+- New `docs/contributor-issues.md`: the About description (under 350 characters) and 10 topics, plus
+  five `good first issue` drafts.
+- `README.md`: the new document is in the document table.
+- `PLAN.md`: status header and section 13 item 34.
+
+### The five drafts and the facts behind them
+
+| Draft | Facts checked in the repo |
+| --- | --- |
+| Cursor setup | `docs/manual-client-test.md` covers Claude Desktop only; `PLAN.md` Q6 names Cursor as the third client. The drafts ask for the Cursor documentation to be checked, because the agent did not check it. |
+| `passwordFile` and `keyFile` example | The README mentions both in one line and has no example; the fields exist in `src/config/schema.ts` and `docs/policy-reference.md`. |
+| `audit summary --json` | `runAuditSummary` in `src/cli/main.ts` prints text only (`formatAuditSummary`); there is no flag parser. |
+| `version` command | `main` handles `help`, `config check`, `generate-grants`, `audit verify`, `audit summary` and `start` only; `SERVER_INFO` in `src/mcp/server.ts` is a hardcoded 0.1.2 with the comment "Keep in step with package.json version". |
+| Minimal example config | `demo/pg-guard.config.yaml` is the only full example and uses the demo port 55432; there is no `examples/` folder. |
+
+### Checks run
+
+- `pnpm format:check` and `pnpm docs:check`: pass.
+- No code changed, so unit and integration tests were not run again.
+
+### Not done
+
+- The About box, the topics, the issues and Discussions: maintainer steps in the GitHub web UI. The
+  agent has no GitHub write access.
+- The Cursor configuration: not checked against the Cursor documentation. The draft says so, and
+  the contributor must check it.
 - The demo container and the client config are still in place. Stop them with
   `docker compose -f demo/compose.yaml down` and remove the `pg-guard` entry when the evidence is no
   longer needed.
