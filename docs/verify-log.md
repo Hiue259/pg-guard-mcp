@@ -1980,3 +1980,35 @@ Host: Windows, Git Bash. No code changed.
 - The demo container and the client config are still in place. Stop them with
   `docker compose -f demo/compose.yaml down` and remove the `pg-guard` entry when the evidence is no
   longer needed.
+
+## 2026-12-29 - About box and contributor issues published
+
+### What was checked
+
+- `GET /repos/rpchost/pg-guard-mcp`: the About description is set (the text from
+  `docs/contributor-issues.md`), `open_issues_count` is 5, the 10 requested topics are present
+  (`mcp`, `model-context-protocol`, `postgresql`, `security`, `llm`, `ai-agents`, `typescript`,
+  `audit-log`, `database-security`, `data-masking`).
+- `GET /repos/rpchost/pg-guard-mcp/issues`: #17 to #21 are open. #17 has `documentation` and
+  `good first issue`; #18 to #21 first had no labels, then the maintainer added
+  `good first issue` and `documentation`. Each body has the "Done when" and "Not in scope" parts.
+- Pull request #16 (`docs: add GitHub About text and contributor issue drafts`) is merged;
+  `main` is `9dcff4c`. The remote branch `docs/contributor-issues` still exists (not yet deleted).
+- `GET /repos/punkpeye/awesome-mcp-servers/pulls/25320`: still open, not merged.
+- Nightly fuzz workflow runs on 2026-12-27, 2026-12-28 and 2026-12-29: all `success`. This closes
+  the open note in the `PLAN.md` status header.
+
+### Changes
+
+- `PLAN.md`: status header (latest merge #16, fuzz confirmed), section 13 item 35.
+
+### Checks run
+
+- `pnpm format:check` and `pnpm docs:check`: pass.
+- No code changed, so unit and integration tests were not run again.
+
+### Not done
+
+- The remote branch `docs/contributor-issues` is not deleted (the agent has no GitHub write access).
+- Issues #19 and #20 carry `documentation` but not `enhancement`.
+- No issue has a comment or an assignee. Nobody has started one yet.

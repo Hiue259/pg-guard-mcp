@@ -9,7 +9,7 @@ This plan does not change the scope of the source plan.
 It adds the part the source plan does not have: folder structure, module rules, design rules,
 security mapping, verify-first list, risks and status tracking.
 
-Status: M0 to M8 are done and pushed (latest merged PR #13, `85ac1ae`, 2026-12-27). CI has an integration job
+Status: M0 to M8 are done and pushed (latest merged PR #16, `9dcff4c`, 2026-12-28). CI has an integration job
 for PostgreSQL 16, 17 and 18. It passed for the M7 review work (the maintainer pushed it as commits
 cc2f79f and 3f82c2f; the second commit message says "Implement M8" but its content is the M7 review
 fixes). The last recorded green CI run is on `9a3c124` (2026-12-25, section 13 item 24). The CI
@@ -19,8 +19,8 @@ coverage gate in CI, the mutation gate over all validator files, the nightly fuz
 TLS checks, the parser/server differential on PostgreSQL 16 to 18 and the load smoke test are in
 place. The load smoke test is `tests/integration/load.test.ts` (2026-12-24, reviewed and simplified
 on 2026-12-25). Startup self-checks run live on PostgreSQL 16, 17 and 18
-(`tests/integration/self-check.test.ts`). The nightly fuzz workflow has not yet been confirmed on
-GitHub.
+(`tests/integration/self-check.test.ts`). The nightly fuzz workflow is confirmed on GitHub: the runs
+on 2026-12-27, 2026-12-28 and 2026-12-29 all passed.
 M8 (demo, docs and release) is done and pushed (2026-12-22 to 2026-12-27): `pnpm demo`, the full README, generated attack catalogue and function allowlist,
 architecture, security design, policy reference, CONTRIBUTING, CODE_OF_CONDUCT, CHANGELOG, issue/PR
 templates and the release workflow. While building the demo two validator defects were found and
@@ -46,9 +46,9 @@ Version 0.1.2 was published to npm and to the Official MCP Registry on 2026-12-2
 The Awesome MCP Servers pull request was sent on 2026-12-28:
 https://github.com/punkpeye/awesome-mcp-servers/pull/25320 (item 31).
 The manual test with Claude Desktop passed on 2026-12-28 (item 33; the steps are in
-`docs/manual-client-test.md`). The GitHub About text and five `good first issue` drafts are ready in
-`docs/contributor-issues.md` and wait for the maintainer to paste them (item 34). Still open: the
-acceptance by the list, and the post-release items in section 9.
+`docs/manual-client-test.md`). The GitHub About box (description and 10 topics) and the five
+`good first issue` issues are published (item 35). Still open: the acceptance by the list, and the
+post-release items in section 9.
 
 ---
 
@@ -657,3 +657,11 @@ lower(country) FROM customers` failed with `INTERNAL_POLICY_MISMATCH`; (b) the v
     `good first issue` and `help wanted` exist; the repo has 0 stars and 0 forks. The maintainer
     pastes the text and the issues in the web UI. `docs/contributor-issues.md` and the README
     document table updated; `pnpm format:check` and `pnpm docs:check` pass.
+35. On 2026-12-29 the maintainer published the About box and the five issues. The GitHub API shows
+    the description in place and all 10 topics (`mcp`, `model-context-protocol`, `postgresql`,
+    `security`, `llm`, `ai-agents`, `typescript`, `audit-log`, `database-security`,
+    `data-masking`). Issues #17 to #21 are open with `good first issue` and `documentation` on all
+    five. Item 34 and PRs #14, #15 and #16 are merged; `main` is `9dcff4c`. The nightly fuzz
+    workflow is confirmed green on 2026-12-27, 2026-12-28 and 2026-12-29 (this closes the open note
+    in the status header). Still open: issue #19 and #20 could also carry `enhancement`; the listed
+    post-release items in section 9; the acceptance by the Awesome MCP Servers list.
